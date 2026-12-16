@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z34 Dash: the glovebox screen for the 370Z</title>
+<meta name="description" content="A touch screen for the 370Z glovebox: live engine data, a 3D view of your car, warnings, CarPlay and Android Auto, and a phone app.">
+<style>
+  :root { --bg: #070708; --panel: #111113; --line: #26262b; --text: #f4f4f6; --muted: #a3a3ab; --accent: #ff2a1a; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 18px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 22px; }
+  header { position: sticky; top: 0; z-index: 5; background: rgba(7,7,8,.88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; gap: 22px; height: 62px; }
+  .logo { font-weight: 800; letter-spacing: .14em; font-size: 20px; color: var(--text); text-decoration: none; }
+  .logo i { font-style: normal; color: var(--accent); }
+  nav { margin-left: auto; display: flex; gap: 20px; flex-wrap: wrap; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 16px; letter-spacing: .06em; }
+  nav a:hover { color: var(--text); }
+  .hero { padding: 64px 0 30px; display: grid; gap: 34px; }
+  .kick { color: var(--accent); font-weight: 700; letter-spacing: .24em; text-transform: uppercase; font-size: 14px; display: flex; align-items: center; gap: 12px; }
+  .kick::before { content: ""; width: 28px; height: 3px; background: var(--accent); }
+  h1 { font-size: clamp(38px, 6vw, 66px); line-height: 1.05; margin: 12px 0 14px; letter-spacing: .01em; }
+  h1 span { color: var(--accent); }
+  .lead { font-size: 21px; color: var(--muted); max-width: 720px; margin: 0; }
+  .shot { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(255,42,26,.10); }
+  section { padding: 54px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 34px; margin: 0 0 8px; }
+  h2 + p { color: var(--muted); margin: 0 0 26px; }
+  .feat { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px; }
+  .feat figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .feat img { width: 100%; height: auto; display: block; }
+  .feat figcaption { padding: 14px 18px 18px; }
+  .feat b { display: block; font-size: 19px; margin-bottom: 4px; }
+  .feat figcaption span { color: var(--muted); font-size: 16px; }
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .steps li { counter-increment: s; display: flex; gap: 16px; align-items: baseline; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px; }
+  .steps li::before { content: counter(s); flex: none; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--accent); color: var(--accent); display: grid; place-items: center; font-weight: 700; }
+  .note { margin-top: 18px; padding: 16px 20px; border-left: 4px solid var(--accent); background: var(--panel); border-radius: 4px; }
+  .path { font-weight: 600; color: var(--text); white-space: nowrap; }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 10px; }
+  summary { cursor: pointer; padding: 16px 20px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::after { content: "+"; color: var(--accent); font-size: 22px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details > div { padding: 0 20px 18px; color: var(--muted); }
+  details > div b { color: var(--text); }
+  .faqgrp { font-size: 14px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin: 28px 0 10px; }
+  .support { display: grid; gap: 16px; }
+  .mail { font-size: 28px; font-weight: 700; }
+  footer { padding: 30px 0 50px; color: var(--muted); font-size: 15px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#">Z34 <i>DASH</i></a>
+  <nav><a href="#features">Features</a><a href="#update">Updating</a><a href="#faq">FAQ</a><a href="#support">Support</a></nav>
+</div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="kick">Glovebox screen · 370Z (Z34)</div>
+      <h1>Everything your car knows, <span>on one screen.</span></h1>
+      <p class="lead">An 8-inch touch screen that lives in the glovebox. Live engine data, a 3D model of your car that moves with it, warnings before something goes wrong, CarPlay and Android Auto, and an app on your phone.</p>
+    </div>
+    <img class="shot" src="img/vehicle-solid.png" alt="The Vehicle page: a 3D model of the car with tire pressures, doors, lights and fuel">
+  </div>
+</div>
+
+<section id="features"><div class="wrap">
+  <h2>What it does</h2>
+  <p>It reads the car's own data. Nothing is made up: if the car doesn't report something, the dash shows a dash (—).</p>
+  <div class="feat">
+    <figure><img src="img/gauges-12-dials.png" alt="Gauges page with 12 dials" loading="lazy"><figcaption><b>Gauges</b><span>6 to 12 gauges, bars or dials. Tap one to pick what it shows from everything the car reports.</span></figcaption></figure>
+    <figure><img src="img/vehicle-wire.png" alt="Vehicle page, wireframe car" loading="lazy"><figcaption><b>Vehicle</b><span>Your car in 3D: wheels steer and turn, brake lights, blinkers, doors and hatch. Tire pressures, fuel and range.</span></figcaption></figure>
+    <figure><img src="img/engine.png" alt="Engine page" loading="lazy"><figcaption><b>Engine</b><span>Live data list. Record a drive and look at the graphs later on your phone.</span></figcaption></figure>
+    <figure><img src="img/performance.png" alt="Performance page" loading="lazy"><figcaption><b>Performance</b><span>Drive score, G-meter, 0–60 and other timed runs, shifts and your best runs.</span></figcaption></figure>
+    <figure><img src="img/trip.png" alt="Trip page" loading="lazy"><figcaption><b>Trip</b><span>Distance, time, fuel used and economy. Starts over when you fill the tank.</span></figcaption></figure>
+    <figure><img src="img/codes.png" alt="Codes page" loading="lazy"><figcaption><b>Codes</b><span>Read check engine codes, each with a short description of what it means. Clear them when you're ready.</span></figcaption></figure>
+    <figure><img src="img/neon.png" alt="Neon theme" loading="lazy"><figcaption><b>Themes</b><span>Z34, Classic, Midnight and Neon. Dims with your headlights.</span></figcaption></figure>
+    <figure><img src="img/settings.png" alt="Settings" loading="lazy"><figcaption><b>Settings</b><span>Everything in plain words. Most settings can also be changed from your phone.</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section id="update"><div class="wrap">
+  <h2>How to update your screen</h2>
+  <p>Updates are free. Your settings, trips, recordings and oil change reminder are kept.</p>
+  <ol class="steps">
+    <li><span>Park the car with the engine running (so the screen stays on).</span></li>
+    <li><span>On the screen, go to <span class="path">Settings → Updates</span>.</span></li>
+    <li><span>Tap <b>Choose Wi-Fi</b> and connect to a Wi-Fi with internet: your home Wi-Fi, or your phone's hotspot.</span></li>
+    <li><span>Tap <b>Check for updates</b>. If there's a new version it downloads by itself.</span></li>
+    <li><span>Tap <b>Install</b>. Nothing installs until you tap it.</span></li>
+    <li><span>The screen restarts and shows <b>Update finished</b>.</span></li>
+  </ol>
+  <div class="note"><b>After the restart, the screen can stay on the 370Z logo for a minute or two.</b> That's normal: it's setting up the new version. Don't turn the car off during this time. If it's still on the logo after 5 minutes, turn the car off and on again.</div>
+  <div class="note">Don't like the new version? <span class="path">Settings → Updates → Undo last update</span> puts the one you had back.</div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <p>Can't find your answer? <a href="#support">Email support</a>.</p>
+
+  <div class="faqgrp">Pages</div>
+  <details><summary>How do I stop it changing pages when I stop and go?</summary><div>Go to <span class="path">Settings → Pages</span> and turn off <b>Auto-switch pages</b>. With it on, you pick one page for driving and one for parked (<b>When driving show</b> / <b>When parked show</b>). It never switches away from the Phone page.</div></details>
+  <details><summary>How do I change the page it starts on?</summary><div><span class="path">Settings → Pages → Start on</span>.</div></details>
+  <details><summary>How do I change what a gauge shows?</summary><div>Tap the gauge on the Gauges page, then <b>Change gauge</b>. Search or scroll the list of everything your car reports. To have more or fewer gauges: <span class="path">Settings → Pages → Gauges page</span> (6, 8, 10 or 12).</div></details>
+  <details><summary>Can I turn off the page sliding animation?</summary><div><span class="path">Settings → Pages → Page animations</span>.</div></details>
+
+  <div class="faqgrp">Screen</div>
+  <details><summary>The screen is too bright (or too dark) at night</summary><div><span class="path">Settings → Screen</span>: <b>Brightness</b> is for the day, and <b>Dim with headlights</b> sets how bright it is with your lights on. <b>Mode</b> on Auto switches to the dark look with the headlights.</div></details>
+  <details><summary>How do I change the colors?</summary><div><span class="path">Settings → Screen</span>: pick a <b>Theme</b> and an accent <b>Color</b>. <b>Gauge style</b> switches between bars and dials.</div></details>
+  <details><summary>Can I see my car solid instead of the wireframe?</summary><div><span class="path">Settings → Car → Car look</span>: Wire or Solid. <b>Car view</b> picks the camera.</div></details>
+
+  <div class="faqgrp">Warnings and sounds</div>
+  <details><summary>How do I change where the shift light comes on?</summary><div><span class="path">Settings → Warnings → Shift light</span>.</div></details>
+  <details><summary>How do I turn off the warning beeps?</summary><div><span class="path">Settings → Warnings → Warning sound</span>. Their volume is in <span class="path">Settings → Sound</span>.</div></details>
+  <details><summary>How does the oil change reminder work?</summary><div>It counts miles while the screen is connected to the car. In <span class="path">Settings → Maintenance</span> set how often you change it, tap <b>Edit</b> once to enter the miles since your last change, and tap <b>Reset</b> after each oil change.</div></details>
+  <details><summary>What is "Learn my car"?</summary><div>It watches how your car normally runs and sets the warning limits to match, so you get fewer false warnings. <span class="path">Settings → Car → Learn my car</span>. The screen offers it the first time the engine is running.</div></details>
+
+  <div class="faqgrp">Phone</div>
+  <details><summary>How do I use CarPlay or Android Auto?</summary><div><span class="path">Settings → Phone → Phone uses</span>: CarPlay / Android Auto. Then pair your phone with <b>370Z Dash Auto</b> in your phone's Bluetooth list. If it keeps dropping out, try <b>Dongle Wi-Fi → 2.4 GHz</b>.</div></details>
+  <details><summary>How do I open the phone app?</summary><div><span class="path">Settings → Phone → Phone app → Show QR codes</span>. Scan the first code to join the screen's Wi-Fi, then the second to open the app. It shows live gauges and your recordings, and you can change settings from it.</div></details>
+  <details><summary>How do I record a drive?</summary><div>On the screen's Engine page tap <b>Record</b>, and <b>Stop</b> when you're done. In the phone app: Gauges tab → <b>Engine page</b> → <b>Record</b>. The screen keeps your last 10 recordings. Look at them in <span class="path">Settings → Logs</span>, or view and download them in the phone app.</div></details>
+  <details><summary>Can I see the same gauges on my phone?</summary><div>Yes. In the phone app's Gauges tab, pick <b>Gauges page</b> (the gauges on the screen's Gauges page) or <b>Engine page</b> (the screen's Engine list). Tap a gauge to see it big, with its last 2 minutes.</div></details>
+
+  <div class="faqgrp">Other</div>
+  <details><summary>Can I lock the screen when I give my keys to a valet?</summary><div><span class="path">Settings → System → Valet mode</span>. It locks with a PIN and tells you afterwards how the car was driven.</div></details>
+  <details><summary>How do I run the first setup again?</summary><div><span class="path">Settings → System → First-start setup → Run again</span>.</div></details>
+  <details><summary>Is it OK that the screen loses power when I turn the car off?</summary><div>Yes. It's made for that: nothing gets damaged and your settings and trips are saved.</div></details>
+  <details><summary>Does it send my data anywhere?</summary><div>No. Your trips, recordings and settings stay on the screen. It only goes online when you check for updates.</div></details>
+</div></section>
+
+<section id="support"><div class="wrap support">
+  <h2>Support</h2>
+  <div class="mail"><a href="mailto:z34dashsupport@gmail.com">z34dashsupport@gmail.com</a></div>
+  <p style="margin:0;color:var(--muted)">Say what happened and when; a photo of the screen helps. On the screen, <span class="path">Settings → Help</span> shows a QR code that starts the email on your phone.</p>
+  <div class="note"><b>To send the screen's logs:</b> on the screen go to <span class="path">Settings → Help</span> and turn on the <b>Wi-Fi hotspot</b>. Scan the first code with your phone to join the screen's Wi-Fi, and the second to open the phone app. In the app tap <span class="path">Dash → Help → Download support file</span> and attach the file to your email. It has no passwords and no locations.</div>
+</div></section>
+</div>
+
+<footer><div class="wrap">Z34 Dash is not made by or connected with Nissan. 370Z and Nissan are trademarks of Nissan.</div></footer>
+</body>
+</html>
